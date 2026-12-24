@@ -1,7 +1,10 @@
 {
   "network": "studionet",
+  "chain_id": 61999,
   "chainId": 61999,
+  "deployed": true,
   "rpcUrl": "https://studio.genlayer.com/api",
+  "contract": "0x362F20adF9039F1bbeBbCFc7a5b0c1E789568F6C",
   "contractAddress": "0x362F20adF9039F1bbeBbCFc7a5b0c1E789568F6C",
   "deployer": "0xcA162f48bd514FcaC365734c31dF379A5cf25c4b",
   "deployTx": "0xfaf3ca991f1ab7da0832df2b9e1c8c03a61a2eb89a71686195bcce4106c1e194",
