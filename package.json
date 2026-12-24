@@ -1,0 +1,12 @@
+{
+  "name": "apibreak-desk-genlayer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/client.test.js",
+    "live:verify": "node scripts/verify-live.mjs"
+  },
+  "dependencies": {
+    "genlayer-js": "2.0.0"
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APIBreak Desk for GenLayer</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>APIBreak Desk</h1>
+      <p class="subtitle">On-chain API &amp; SDK breaking-change arbiter powered by GenLayer Subjective Consensus (Studionet 61999)</p>
+    </div>
+    <div class="wallet-bar">
+      <button id="btn-switch-net" class="btn secondary">Switch to Studionet (61999)</button>
+      <button id="btn-connect" class="btn primary">Connect Wallet</button>
+      <span id="wallet-status" class="badge">Not connected</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card full">
+      <h2>Contract &amp; Scope</h2>
+      <div id="contract-meta" class="meta">Loading deployment...</div>
+      <p class="note">Scope: Compatibility evidence &amp; semantic verdict only. Both baseline and release URLs must be public HTTPS documents matching committed SHA-256 hashes. No real-asset transfers or legal guarantees.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Register Policy</h2>
+      <label>Project Name <input id="pol-name" placeholder="ExampleExchangeAPI" /></label>
+      <label>Baseline Spec URL (HTTPS) <input id="pol-url" placeholder="https://.../v1_spec.md" /></label>
+      <label>Baseline SHA-256 <input id="pol-sha" placeholder="64-hex sha256" /></label>
+      <label>Compatibility Rule <textarea id="pol-rule" rows="2" placeholder="Minor releases must not break existing endpoints without migration notes."></textarea></label>
+      <label>Challenge Window (seconds) <input id="pol-cw" type="number" value="3600" /></label>
+      <button id="btn-reg-policy" class="btn primary">Register Policy</button>
+    </section>
+
+    <section class="card">
+      <h2>2. File Break Claim</h2>
+      <label>Policy ID <input id="clm-pid" placeholder="abp_..." /></label>
+      <label>Endpoint / Symbol <input id="clm-sym" placeholder="POST /v1/orders" /></label>
+      <label>Release Spec URL (HTTPS) <input id="clm-url" placeholder="https://.../v2_spec.md" /></label>
+      <label>Release SHA-256 <input id="clm-sha" placeholder="64-hex sha256" /></label>
+      <label>Summary <textarea id="clm-sum" rows="2" placeholder="Describe the breaking change..."></textarea></label>
+      <button id="btn-file-claim" class="btn primary">File Claim</button>
+    </section>
+
+    <section class="card">
+      <h2>3. Assess / Appeal / Finalize</h2>
+      <label>Claim ID <input id="act-cid" placeholder="abc_..." /></label>
+      <div class="row">
+        <button id="btn-assess" class="btn primary">Assess Claim (Subjective Consensus)</button>
+        <button id="btn-finalize" class="btn secondary">Finalize Claim</button>
+      </div>
+      <hr />
+      <label>Appeal Counter-Evidence URL (HTTPS) <input id="app-url" placeholder="https://.../v2_migration_note.md" /></label>
+      <label>Counter-Evidence SHA-256 <input id="app-sha" placeholder="64-hex sha256" /></label>
+      <label>Appeal Rationale <textarea id="app-rat" rows="2" placeholder="Why the initial assessment should be reconsidered..."></textarea></label>
+      <button id="btn-appeal" class="btn secondary">Submit Appeal</button>
+    </section>
+
+    <section class="card">
+      <h2>4. Live Transaction &amp; Record Readback</h2>
+      <pre id="tx-log" class="log">Ready.</pre>
+    </section>
+
+    <section class="card full">
+      <div class="row space">
+        <h2>On-Chain Registry (Paginated)</h2>
+        <button id="btn-refresh" class="btn secondary">Refresh Lists</button>
+      </div>
+      <div class="lists">
+        <div><h3>Policies</h3><ul id="list-policies"></ul></div>
+        <div><h3>Claims</h3><ul id="list-claims"></ul></div>
+        <div><h3>Verdicts</h3><ul id="list-verdicts"></ul></div>
+      </div>
+      <div id="detail-box" class="detail">Click any ID above to inspect its verified on-chain JSON record.</div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
