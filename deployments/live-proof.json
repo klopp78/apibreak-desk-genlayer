@@ -1,0 +1,41 @@
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "rpcUrl": "https://studio.genlayer.com/api",
+  "contractAddress": "0x362F20adF9039F1bbeBbCFc7a5b0c1E789568F6C",
+  "deployer": "0xcA162f48bd514FcaC365734c31dF379A5cf25c4b",
+  "deployTx": "0xfaf3ca991f1ab7da0832df2b9e1c8c03a61a2eb89a71686195bcce4106c1e194",
+  "version": "apibreak.v1",
+  "deployedAt": "2026-12-24T15:15:16.501Z",
+  "sampleIds": {
+    "policyId": "abp_79b870fd7545a7eb2529a28337eb5e592399ab556be5eb096af6b33c4be44d5b",
+    "claimId": "abc_0d5619a4652653610d93ece500fb1873cd510d4c83bbc238b01623a3aee98362",
+    "assessmentIds": [
+      "aba_cf27b5db3bf2173434268405def53b5111c94a63cc7a378c2aeb30ca30256b0c",
+      "aba_9215f64750c419338475e305edd056d4919c6a127966c6423f407ecdc7228759"
+    ],
+    "appealId": "abr_0e1f1923520bd0fcb216d29dd401970a1369386cd8da8e5ac737b6e09f19e76a",
+    "verdictId": "abv_b863efe102585bc5702dfc97d541386c0739b22f09b5359cb4551577d955e5ae"
+  },
+  "transactions": {
+    "deploy": "0xfaf3ca991f1ab7da0832df2b9e1c8c03a61a2eb89a71686195bcce4106c1e194",
+    "register_policy": "0x91d4a312968a00275a6a698e2714500062a2d2b480800b5f62c616829aa5a02a",
+    "file_break_claim": "0x0e76559b9d90a3ba4ac47d03c2c388f2b38abb505e5e55cd36012e6a9bb22f8f",
+    "assess_claim_round_0": "0x4304def87b6863536319aaf72a030e23b125c35ea1ae26e1936e33f825c2bf54",
+    "appeal_claim": "0xf043253b1d8360dcee8d51075f550b400d517c4d96a5d1ed7e2173b978979124",
+    "assess_claim_round_1": "0x377b562f2a600a144f6d0a2cf9a70f9880a33eeea04ebe291ea712b6dfb966ab",
+    "finalize_claim": "0x134a8f8f10ddee6fec71ce56fc41eba92811eb6fc707b45dd89f07ed86603e1c"
+  },
+  "finalVerdict": {
+    "affected_surface": "POST /v1/orders request body (added required field `client_nonce`)",
+    "claim_id": "abc_0d5619a4652653610d93ece500fb1873cd510d4c83bbc238b01623a3aee98362",
+    "classification": "breaking_documented",
+    "final_assessment_hash": "9215f64750c419338475e305edd056d4919c6a127966c6423f407ecdc7228759",
+    "final_assessment_id": "aba_9215f64750c419338475e305edd056d4919c6a127966c6423f407ecdc7228759",
+    "finalized_at": 1798125278,
+    "finalized_by": "0xca162f48bd514fcac365734c31df379a5cf25c4b",
+    "id": "abv_b863efe102585bc5702dfc97d541386c0739b22f09b5359cb4551577d955e5ae",
+    "policy_id": "abp_79b870fd7545a7eb2529a28337eb5e592399ab556be5eb096af6b33c4be44d5b",
+    "verdict_hash": "b863efe102585bc5702dfc97d541386c0739b22f09b5359cb4551577d955e5ae"
+  }
+}

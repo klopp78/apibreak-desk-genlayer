@@ -65,12 +65,16 @@ if (typeof document !== 'undefined') {
   async function writeMethod(fn, args, readGetter) {
     if (!walletAccount || !provider) throw new Error('Connect wallet first');
     const writeClient = createClient({ chain: studionet, account: walletAccount, provider });
+    const call = { address: deployment.contract, functionName: fn, args, value: 0n };
+    log(`Estimating fees for ${fn}...`);
+    const est = await writeClient.estimateTransactionFeesForWrite(call);
     log(`Sending ${fn}...`);
-    const hash = await writeClient.writeContract({ address: deployment.contract, functionName: fn, args, value: 0n });
+    const hash = await writeClient.writeContract({ ...call, fees: { distribution: est.distribution, feeValue: est.feeValue } });
     log(`Tx sent: ${hash}\nWaiting for FINALIZED...`);
     const receipt = await readClient.waitForTransactionReceipt({ hash, waitUntil: 'finalized', fullTransaction: true });
     let decoded = null;
-    try { decoded = abi.calldata.decode(receipt.data); } catch {}
+    const rawResult = receipt.consensus_data?.leader_receipt?.[0]?.result || receipt.data;
+    try { decoded = abi.calldata.decode(rawResult); } catch {}
     let record = null;
     if (readGetter && typeof decoded === 'string') {
       record = JSON.parse(await readMethod(readGetter, [decoded]));
